@@ -1,25 +1,43 @@
-const Result = ({ data }) => {
+import React from "react";
+
+function Result({ data }) {
   if (!data) return null;
 
-  const getColor = (score) => {
-    if (score < 50) return "red";
-    if (score < 75) return "orange";
-    return "green";
-  };
-
   return (
-    <div>
-      <h2 style={{ color: getColor(data.score) }}>
+    <div style={{ marginTop: "20px" }}>
+      {/* 🎯 SCORE */}
+      <h2
+        style={{
+          color:
+            data.score > 75 ? "green" :
+            data.score > 50 ? "orange" :
+            "red"
+        }}
+      >
         Score: {data.score}
       </h2>
 
-      <h3>Missing Skills:</h3>
+      {/* ✅ MATCHED */}
+      <h3>Matched Skills:</h3>
       <ul>
-        {data.missingSkills.map((skill, i) => (
-          <li key={i}>{skill}</li>
+        {data.matchedSkills.map((skill, i) => (
+          <li key={i} style={{ color: "green" }}>
+            ✔ {skill}
+          </li>
         ))}
       </ul>
 
+      {/* ❌ MISSING */}
+      <h3>Missing Skills:</h3>
+      <ul>
+        {data.missingSkills.map((skill, i) => (
+          <li key={i} style={{ color: "red" }}>
+            ✖ {skill}
+          </li>
+        ))}
+      </ul>
+
+      {/* 💡 SUGGESTIONS */}
       <h3>Suggestions:</h3>
       <ul>
         {data.suggestions.map((s, i) => (
@@ -28,6 +46,6 @@ const Result = ({ data }) => {
       </ul>
     </div>
   );
-};
+}
 
 export default Result;
