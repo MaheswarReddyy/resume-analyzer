@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = "http://127.0.0.1:5000/api/resume";
+const API = "https://resume-analyzer-backend-3bhq.onrender.com/api/resume";
 
 export const uploadResume = async (formData) => {
   try {
